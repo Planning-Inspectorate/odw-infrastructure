@@ -50,6 +50,12 @@ variable "function_app_name" {
   description = "Name of the function app"
 }
 
+variable "public_network_access_enabled" {
+  type        = bool
+  description = "Whether public network access is enabled for the Function App"
+  default     = true
+}
+
 # app service plan related
 
 variable "service_plan_id" {

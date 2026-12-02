@@ -126,6 +126,30 @@ resource "azurerm_private_dns_zone_virtual_network_link" "synapse_failover" {
   tags = local.tags
 }
 
+resource "azurerm_private_dns_zone_virtual_network_link" "function_app" {
+  count = var.function_app_private_endpoint_enabled && var.function_app_enabled ? 1 : 0
+
+  name                 = "azurewebsites-${module.synapse_network.vnet_name}"
+  private_dns_zone_id  = data.azurerm_private_dns_zone.tooling_azurewebsites[0].id
+  virtual_network_id   = module.synapse_network.vnet_id
+  registration_enabled = false
+  provider             = azurerm.tooling
+
+  tags = local.tags
+}
+
+resource "azurerm_private_dns_zone_virtual_network_link" "function_app_failover" {
+  count = var.function_app_private_endpoint_enabled && var.function_app_enabled && var.failover_deployment ? 1 : 0
+
+  name                 = "azurewebsites-${module.synapse_network_failover.vnet_name}"
+  private_dns_zone_id  = data.azurerm_private_dns_zone.tooling_azurewebsites[0].id
+  virtual_network_id   = module.synapse_network_failover.vnet_id
+  registration_enabled = false
+  provider             = azurerm.tooling
+
+  tags = local.tags
+}
+
 resource "azurerm_private_dns_zone_virtual_network_link" "tooling_synapse_dev" {
   name                = "azuresynapse-${module.synapse_network.vnet_name}"
   private_dns_zone_id = data.azurerm_private_dns_zone.tooling_synapse_dev.id
@@ -319,6 +343,14 @@ data "azurerm_private_dns_zone" "tooling_storage" {
 
 data "azurerm_private_dns_zone" "tooling_servicebus" {
   name                = "privatelink.servicebus.windows.net"
+  resource_group_name = var.tooling_config.network_rg
+  provider            = azurerm.tooling
+}
+
+data "azurerm_private_dns_zone" "tooling_azurewebsites" {
+  count = var.function_app_private_endpoint_enabled && var.function_app_enabled ? 1 : 0
+
+  name                = "privatelink.azurewebsites.net"
   resource_group_name = var.tooling_config.network_rg
   provider            = azurerm.tooling
 }

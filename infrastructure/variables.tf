@@ -109,6 +109,31 @@ variable "function_app_enabled" {
   type        = bool
 }
 
+variable "function_app_private_endpoint_enabled" {
+  default     = false
+  description = "Determines whether private endpoints are deployed for the primary Function Apps"
+  type        = bool
+}
+
+variable "function_app_public_network_access_enabled" {
+  default     = true
+  description = "Determines whether public network access is enabled for Function Apps"
+  type        = bool
+
+  validation {
+    condition = var.function_app_public_network_access_enabled || (
+      var.function_app_private_endpoint_enabled && var.function_app_private_connectivity_validated
+    )
+    error_message = "Function App public access can only be disabled after private endpoints are enabled and private connectivity has been validated."
+  }
+}
+
+variable "function_app_private_connectivity_validated" {
+  default     = false
+  description = "Confirms that private Function App connectivity and consumer integrations have been validated"
+  type        = bool
+}
+
 variable "horizon_subscription_id" {
   description = "The subscription ID of the Horizon subscription"
   type        = string
