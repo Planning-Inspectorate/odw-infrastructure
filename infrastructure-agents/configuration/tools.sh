@@ -155,6 +155,11 @@ sudo apt-get update; \
 sudo apt-get install -y walinuxagent
 
 # PowerShell Modules
+
+# Packer runs this script as root via sudo -E.
+# Remove the inherited SSH user runtime directory before starting PowerShell.
+unset XDG_RUNTIME_DIR
+
 pwsh -NoLogo -NoProfile -NonInteractive -Command '
   $ErrorActionPreference = "Stop"
   Install-Module -Name Az -Scope AllUsers -Repository PSGallery -Force -Verbose
