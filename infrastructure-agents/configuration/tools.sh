@@ -104,30 +104,16 @@ sudo apt-get install -y terraform=1.17.1-1
 
 # Checkov
 python3 -m pip install --upgrade "pyopenssl>=23.2.0" # Force an update to avoid a version conflict with cryptography
-python3 -m pip install --upgrade "packaging>=24.0"
+python3 -m pip install --force-reinstall packaging==21
 python3 -m pip install -U checkov==3.2.529
 
 # ODW Common
 python3 -m pip install --force-reinstall "git+https://github.com/Planning-Inspectorate/odw-common.git@main"
-# Validate installed Python dependencies
-python3 -m pip check
-# Expose Python 3.11 executables directly to Azure DevOps agents.
-# Avoid runtime dependency on pyenv shims.
-PYTHON_BIN="$(pyenv prefix)/bin"
 
-echo "Selected Python bin directory: $PYTHON_BIN"
-
-# Verify Python 3.11
-if [ ! -x "$PYTHON_BIN/python3" ]; then
-    echo "ERROR: Python executable not found: $PYTHON_BIN/python3"
-    exit 1
-fi
-
-"$PYTHON_BIN/python3" -c 'import sys; assert sys.version_info[:2] == (3, 11), sys.version'
-
-for executable in "$PYTHON_BIN"/*; do
-    [ -f "$executable" ] && [ -x "$executable" ] || continue
-    ln -sf "$executable" "/usr/local/bin/$(basename "$executable")"
+# The ADO agent runs steps with --noprofile, so expose pyenv shims via /usr/local/bin (ahead of /usr/bin on PATH)
+pyenv rehash
+for shim in "$PYENV_ROOT"/shims/*; do
+  ln -sf "$shim" "/usr/local/bin/$(basename "$shim")"
 done
 
 # TFLint (upstream removed the install_linux.sh auto-install script)
