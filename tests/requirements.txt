@@ -1,4 +1,4 @@
-pytest
+pytest==8.4.1
 flake8
 autopep8
 azure-identity
@@ -17,10 +17,16 @@ python-dotenv
 pytest-azurepipelines
 aiohttp
 azure-storage-blob
-pytest-xdist[psutil]
+pytest-xdist[psutil]==3.8.0
 ast2json
 mock
 azure-monitor-opentelemetry==1.6.4
 tenacity==9.0.0
-pyspark==3.4.4
+pyspark==3.5.0
 python-dateutil
+pydantic==2.12.5
+requests==2.32.5
+delta-spark==3.2.0
+dotenv==0.9.9
+coverage==7.13.5
+pytest-cov==7.0.0
