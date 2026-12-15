@@ -78,12 +78,12 @@ export PYENV_ROOT="/opt/pyenv"
 export PATH="$PYENV_ROOT/bin:$PYENV_ROOT/shims:$PATH"
 eval "$(pyenv init - bash)"
 
-# Make pyenv available to all future login shells on the image.
-sudo tee /etc/profile.d/pyenv.sh > /dev/null <<'EOT'
-export PYENV_ROOT="/opt/pyenv"
-export PATH="$PYENV_ROOT/bin:$PYENV_ROOT/shims:$PATH"
-EOT
-sudo chmod 644 /etc/profile.d/pyenv.sh
+# Make pyenv available before the non-interactive bash check.
+sudo sed -i '1i\
+export PYENV_ROOT="/opt/pyenv"\
+export PATH="$PYENV_ROOT/bin:$PYENV_ROOT/shims:$PATH"\
+eval "$(pyenv init - bash)"\
+' /etc/skel/.bashrc
 
 pyenv --version
 
@@ -112,6 +112,7 @@ python3 -m pip install --force-reinstall "git+https://github.com/Planning-Inspec
 
 # The ADO agent runs steps with --noprofile, so expose pyenv shims via /usr/local/bin (ahead of /usr/bin on PATH)
 pyenv rehash
+sudo chmod 777 "$PYENV_ROOT/shims"
 for shim in "$PYENV_ROOT"/shims/*; do
   ln -sf "$shim" "/usr/local/bin/$(basename "$shim")"
 done
