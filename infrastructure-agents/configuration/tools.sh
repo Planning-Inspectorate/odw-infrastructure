@@ -156,14 +156,14 @@ sudo apt-get update; \
 sudo apt-get install -y walinuxagent
 
 # PowerShell Modules
-pwsh -NoLogo -NoProfile -NonInteractive -Command '
+env -u XDG_RUNTIME_DIR pwsh -NoLogo -NoProfile -NonInteractive -Command '
   $ErrorActionPreference = "Stop"
   Install-Module -Name Az -Scope AllUsers -Repository PSGallery -Force -Verbose
   Install-Module -Name Az.Synapse -Scope AllUsers -Repository PSGallery -Force -Verbose
 '
 
 # Validate module discovery in a fresh process, as used by AzurePowerShell tasks.
-pwsh -NoLogo -NoProfile -NonInteractive -Command '
+env -u XDG_RUNTIME_DIR pwsh -NoLogo -NoProfile -NonInteractive -Command '
   $ErrorActionPreference = "Stop"
   Import-Module -Name Az.Synapse -ErrorAction Stop
   Get-Command -Name Get-AzSynapseSqlPool, Resume-AzSynapseSqlPool, Suspend-AzSynapseSqlPool -Module Az.Synapse -ErrorAction Stop
