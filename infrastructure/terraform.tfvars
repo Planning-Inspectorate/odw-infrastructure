@@ -45,6 +45,13 @@ service_bus_topics_and_subscriptions = [
     }
   },
   {
+    name = "applications-s62a-application"
+    subscriptions = {
+      "applications-s62a-application-odw-sub" = {},
+      "applications-s62a-application-odw-wake-sub" = {}
+    }
+  },
+  {
     name = "plans-case" # For Local Plans
     subscriptions = {
       "plans-case-odw-sub"      = {},
