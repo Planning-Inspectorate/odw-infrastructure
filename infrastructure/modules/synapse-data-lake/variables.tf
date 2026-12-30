@@ -10,6 +10,12 @@ variable "data_lake_lifecycle_rules" {
   type        = list(any)
 }
 
+variable "data_lake_public_network_access_enabled" {
+  default     = true
+  description = "Whether public network access is enabled for the Synapse data lake Storage Account"
+  type        = bool
+}
+
 variable "data_lake_replication_type" {
   default     = "ZRS"
   description = "The replication type for the Synapse data lake Storage Account"

@@ -10,6 +10,8 @@ bastion_vm_image = {
 
 daily_log_cap = 0.2
 
+data_lake_public_network_access_enabled = false
+
 data_lake_role_assignments = {
   "Storage Blob Data Contributor" = [
     "ebcc4498-4abe-4457-8970-7fa08bf87543", # pins-odw-dev-administrators

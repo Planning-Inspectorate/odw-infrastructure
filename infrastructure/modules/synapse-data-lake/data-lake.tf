@@ -23,7 +23,7 @@ resource "azurerm_storage_account" "synapse" {
   https_traffic_only_enabled       = true
   is_hns_enabled                   = true
   min_tls_version                  = "TLS1_2"
-  public_network_access_enabled    = true
+  public_network_access_enabled    = var.data_lake_public_network_access_enabled
   cross_tenant_replication_enabled = true
   allow_nested_items_to_be_public  = false
 
